@@ -45,4 +45,17 @@ public class GalleryImageTest {
         assertEquals("/mountain.jpg", galleryImage.getImagePath());
         assertEquals(Set.of("mountain"), galleryImage.getTags());
     }
+    @Test
+    void testDifferentDet(){
+        assertNotEquals("Desert", galleryImage.getTitle());
+        assertNotEquals("/desert.jpg", galleryImage.getImagePath());
+        assertNotEquals(Set.of("desert"), galleryImage.getTitle());
+    }
+
+    @Test
+    void testNotFormattedTags(){
+        Set<String> tags = Set.of("DeSERt");
+        GalleryImage _galleryImage = new GalleryImage("Desert", "/desert.jpg", tags);
+        assertEquals(Set.of("desert"), _galleryImage.getTags());
+    }
 }   
